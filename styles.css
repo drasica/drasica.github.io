@@ -116,6 +116,7 @@ h3 { font-size: clamp(23px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -.0
 .project-grid .project:nth-child(4) { grid-column: 9/13; }
 .project-grid .project:nth-child(5) { grid-column: 3/7; }
 .project-grid .project:nth-child(6) { grid-column: 7/13; }
+.project-grid .project:nth-child(7) { grid-column: 3/9; }
 .project { position: relative; }
 .project-case-link { position: absolute; inset: 0; z-index: 3; border-radius: 8px; }
 .project-case-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 6px; }

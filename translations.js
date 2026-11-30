@@ -298,6 +298,14 @@ window.portfolioTranslations = {
   "text73": {
     "en": "open to collaborations and projects from anywhere in the world",
     "ru": "открыта к проектам из любой точки мира"
+  },
+  "text74": {
+    "en": "A brand identity for a multi-brand online store of designer furniture, built in 8 hours with AI.",
+    "ru": "Айдентика мультибрендового онлайн-магазина дизайнерской мебели, собранная за 8 часов с ИИ."
+  },
+  "text75": {
+    "en": "branding · ai",
+    "ru": "брендинг · ai"
   }
 };
 window.portfolioAltTranslations = {

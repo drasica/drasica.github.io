@@ -1,0 +1,131 @@
+/* OBJET follows the TANU layout: 1200px content on six columns with 20px gutters,
+   pieces span 2, 3, 4 or 6 columns, 100px between blocks inside a section. */
+.objet-page .case-cover { background:#2b0b07; }
+.objet-page .case-cover>img:first-child { object-position:center; }
+.objet-page .objet-identity img { width:180px; height:auto; }
+html[data-theme="dark"] .objet-page .objet-identity img { filter:brightness(0) invert(.92); }
+
+.ob-g6 { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px; align-items:start; }
+.ob-g6 > .s1 { grid-column:span 1; } .ob-g6 > .s2 { grid-column:span 2; } .ob-g6 > .s3 { grid-column:span 3; }
+.ob-g6 > .s4 { grid-column:span 4; } .ob-g6 > .s6 { grid-column:span 6; }
+.objet-page .case-artwork { display:block; width:100%; }
+.ob-figure { margin:0; }
+.ob-cap { margin-top:12px; font-size:14px; line-height:1.4; color:var(--muted); }
+.ob-label { margin:100px 0 20px; font-size:20px; color:var(--muted); }
+.objet-page .case-conclusion + *, .ob-concept, .ob-g6 + .ob-g6, .ob-scenes + .ob-figure--wide { margin-top:100px; }
+.ob-logo-row + .ob-logo-row, .ob-logo-row + .ob-colourways { margin-top:20px; }
+
+/* inputs: three product photos, one column each, the note from column four */
+.ob-inputs > .ob-figure { grid-column:span 1; }
+.ob-inputs .case-artwork { aspect-ratio:9/14; object-fit:cover; }
+.ob-note { grid-column:4 / span 3; align-self:end; font-size:20px; line-height:1.25; color:var(--muted); }
+
+/* analysis: one strip of the category's colours, OBJET's tomato at the end */
+.ob-palette { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px; }
+.ob-pal-sw { display:block; aspect-ratio:3/4; border-radius:8px; margin-bottom:16px; }
+.ob-pal-name { font-size:16px; font-weight:700; line-height:1.2; }
+.ob-pal-note { margin-top:4px; font-size:14px; line-height:1.35; color:var(--muted); }
+.ob-pal-item.is-objet .ob-pal-sw { background:#FC4E2B; }
+.ob-pal-item.is-objet .ob-pal-note { color:#FC4E2B; }
+
+/* idea: three moodboard pictures, then the concept image with the conclusion */
+.ob-idea > img { aspect-ratio:4/5; object-fit:cover; }
+.ob-concept { align-items:end; }
+.ob-concept .case-conclusion { grid-column:4 / span 3; width:auto; margin:0; }
+
+/* logo */
+.ob-logo-row { align-items:end; }
+.ob-dark { display:grid; place-items:center; padding:40px 24px; border-radius:8px; background:#1e1e1e; }
+.ob-dark img { width:100%; height:auto; }
+.ob-tile { display:grid; place-items:center; border-radius:8px; }
+.ob-tile .ob-logo { width:56%; height:auto; }
+.ob-logo-row .ob-tile { align-self:stretch; }
+.ob-colourways > .ob-tile { grid-column:span 2; aspect-ratio:4/3; }
+.ob-colourways .ob-logo { width:64%; }
+.ob-tile--linen { background:#f8f1e7; }
+.ob-tile--sand { background:#FFE5C8; }
+.ob-tile--mahogany { background:#2D0700; }
+.ob-tile--tomato { background:#FC4E2B; }
+
+/* colour: sand on three columns, mahogany on two, the tomato accent on one */
+.ob-swatch { min-height:320px; padding:20px; border-radius:8px; display:flex; flex-direction:column; justify-content:flex-end; gap:4px; }
+.ob-swatches > .ob-swatch:nth-child(1) { grid-column:span 3; }
+.ob-swatches > .ob-swatch:nth-child(2) { grid-column:span 2; }
+.ob-swatches > .ob-swatch:nth-child(3) { grid-column:span 1; }
+.ob-swatch b { font-size:20px; }
+.ob-swatch span { font-size:14px; opacity:.8; }
+.ob-type { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; padding:48px; border-radius:8px; background:#f8f1e7; color:#2D0700; }
+.ob-type-head { font-family:'Urbanist', 'Inter Tight', sans-serif; font-weight:700; font-size:72px; line-height:1; letter-spacing:-.02em; }
+.ob-type-sub { font-family:'Urbanist', 'Inter Tight', sans-serif; font-weight:700; font-size:24px; line-height:1.2; margin-bottom:16px; }
+.ob-type-body { font-size:16px; line-height:1.45; max-width:460px; }
+.ob-type-meta { margin-top:32px; font-size:14px; opacity:.6; }
+
+/* AI: six steps, one column each; studio photo on two columns, scene on four */
+.ob-steps { list-style:none; margin:0; padding:0; }
+.ob-steps li { min-height:220px; padding:16px; border-radius:8px; background:var(--cream); display:flex; flex-direction:column; gap:6px; }
+.ob-steps li.is-hand { background:#FC4E2B; color:#fff; }
+.ob-steps li.is-hand .ob-step-tool, .ob-steps li.is-hand .ob-step-num { color:#fff; }
+.ob-step-num { margin-bottom:auto; font-size:28px; color:var(--muted); }
+.ob-steps b { font-size:16px; }
+.ob-step-tool { font-size:14px; line-height:1.35; color:var(--muted); }
+html[data-theme="dark"] .ob-steps li:not(.is-hand) { background:#201f1c; }
+.ob-scenes { display:grid; gap:20px; }
+.ob-scene > img { grid-column:span 4; height:100%; object-fit:cover; }
+.ob-scene > img:first-child { grid-column:span 2; }
+.ob-scene:nth-child(2) > img:first-child { order:2; }
+.ob-scene { align-items:stretch; }
+.ob-fails > .ob-figure { grid-column:span 3; }
+.ob-fails .case-artwork { aspect-ratio:4/3; object-fit:cover; }
+
+/* applications on the tinted band, as in TANU */
+.ob-applications { background:var(--cream); padding:100px 0; }
+.ob-applications .case-artwork + .ob-g6, .ob-applications .ob-g6 + .case-artwork,
+.ob-applications .ob-g6 + .ob-g6, .ob-applications .case-artwork + .case-artwork { margin-top:20px; }
+.ob-applications .case-heading + .case-artwork { margin-top:0; }
+.ob-posters > img, .ob-banners > img { grid-column:span 2; }
+.ob-applications .case-conclusion { margin-top:100px; }
+/* every touchpoint gets its own section; the landing shows whole, desktop next to mobile */
+.objet-page .ob-applications + .case-section, .objet-page .case-section + .ob-applications { margin-top:0; }
+.objet-page section.ob-applications + section.case-section { margin-top:200px; }
+.ob-landing { align-items:start; }
+.ob-emails > img:first-child { grid-column:2 / span 2; }
+
+@media(max-width:1100px) {
+  .ob-type-head { font-size:52px; }
+  .ob-pal-name { font-size:14px; }
+}
+@media(max-width:700px) {
+  .ob-g6 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ob-g6 > * { grid-column:span 2 !important; }
+  .ob-label { margin:56px 0 16px; font-size:16px; }
+  .objet-page .case-conclusion + *, .ob-concept, .ob-g6 + .ob-g6, .ob-scenes + .ob-figure--wide, .ob-applications .case-conclusion { margin-top:48px; }
+  .ob-logo-row + .ob-logo-row, .ob-logo-row + .ob-colourways { margin-top:8px; }
+  .ob-inputs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ob-inputs > .ob-figure { grid-column:span 1 !important; }
+  .ob-inputs .ob-note { grid-column:1 / -1 !important; font-size:16px; }
+  .ob-steps > li, .ob-posters > img:not(:first-child), .ob-banners > img:not(:first-child), .ob-fails > .ob-figure, .ob-landing > img, .ob-emails > img, .ob-idea > img { grid-column:span 1 !important; }
+  .ob-palette { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 8px; }
+  .ob-pal-sw { aspect-ratio:1; margin-bottom:8px; }
+  .ob-pal-name { font-size:14px; }
+  .ob-pal-note { font-size:12px; }
+  .ob-idea > img:last-child { display:none; }
+  .ob-steps li { min-height:120px; }
+  .ob-swatches { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .ob-swatches > .ob-swatch:nth-child(1) { grid-column:span 3 !important; }
+  .ob-swatches > .ob-swatch:nth-child(2) { grid-column:span 2 !important; }
+  .ob-swatches > .ob-swatch:nth-child(3) { grid-column:span 1 !important; }
+  .ob-swatch { min-height:160px; padding:10px; }
+  .ob-swatch b { font-size:13px; }
+  .ob-swatch span { font-size:10px; }
+  .ob-type { grid-template-columns:1fr; padding:24px; gap:24px; }
+  .ob-type-head { font-size:40px; }
+  .ob-scenes { gap:8px; }
+  .ob-scene > img:first-child { grid-column:span 1 !important; }
+  .ob-scene > img:last-child { grid-column:span 1 !important; }
+  .ob-scene:nth-child(2) > img:first-child { order:0; }
+  .ob-applications { padding:50px 0; }
+  .ob-applications .case-artwork + .ob-g6, .ob-applications .ob-g6 + .case-artwork,
+  .ob-applications .ob-g6 + .ob-g6, .ob-applications .case-artwork + .case-artwork { margin-top:8px; }
+}
+/* the studio/scene pairs sit 20px apart like any other images in a block */
+.ob-scenes > .ob-g6 + .ob-g6 { margin-top:0; }

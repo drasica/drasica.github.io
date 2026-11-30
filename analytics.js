@@ -49,7 +49,7 @@
   }
 
   // Clicks that matter: opening a case, the CV, contacts and socials, language and theme.
-  const cases = { 'tanu': 'TANU', 'proriski': 'ProRiski', 'enta': 'MPP × ENTA', 'aurus': 'Aurus', 'leaf-tower': 'Leaf Tower', 'penthouse': 'Penthouse' };
+  const cases = { 'tanu': 'TANU', 'proriski': 'ProRiski', 'enta': 'MPP × ENTA', 'aurus': 'Aurus', 'leaf-tower': 'Leaf Tower', 'penthouse': 'Penthouse', 'objet': 'OBJET' };
   document.addEventListener('click', event => {
     const target = event.target.closest('a, button');
     if (!target) return;
