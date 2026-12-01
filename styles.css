@@ -117,6 +117,10 @@ h3 { font-size: clamp(23px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -.0
 .project-grid .project:nth-child(5) { grid-column: 3/7; }
 .project-grid .project:nth-child(6) { grid-column: 7/13; }
 .project-grid .project:nth-child(7) { grid-column: 3/9; }
+/* OBJET card: the photo dimmed and shifted down so the dark wall sits behind the light wordmark */
+.project-objet .picture img:first-child { object-position: 50% 34%; filter: brightness(.68); }
+/* a light wordmark over the photo, centred on the card whatever its crop */
+.picture img.project-wordmark { inset: 0; margin: auto; width: 34%; max-width: 200px; height: auto; object-fit: contain; pointer-events: none; }
 .project { position: relative; }
 .project-case-link { position: absolute; inset: 0; z-index: 3; border-radius: 8px; }
 .project-case-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 6px; }
