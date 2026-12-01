@@ -130,3 +130,5 @@ html[data-theme="dark"] .objet-page .objet-identity img { filter:brightness(0) i
 .objet-page .case-cover img.ob-cover-mark { position:absolute; left:39.3%; top:40.5%; width:21.3%; height:auto; object-fit:contain; z-index:1; }
 /* section titles: the grey part always takes its own line, so a title is never more than two lines */
 .objet-page .case-heading h2 .case-muted { display:block; }
+/* the cover is a looping fly-through of the lounge; the o-mark stays on top */
+.objet-page .case-cover>.ob-cover-video { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
