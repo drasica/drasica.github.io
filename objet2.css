@@ -107,6 +107,13 @@ html[data-theme="dark"] .objet-page .objet-identity img { filter:brightness(0) i
   .objet-page .ob-moods + .ob-tomato, .objet-page .ob-old + .case-conclusion { margin-top:40px; }
   .objet-page .ob-big--wide { width:100%; }
 }
+/* under the full-stop statement: the app mockup and the logo construction video side by side */
+.ob-app-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:100px; }
+@media(max-width:1100px) { .ob-app-row { margin-top:70px; } }
+@media(max-width:700px) { .ob-app-row { grid-template-columns:1fr; gap:8px; margin-top:40px; } }
+/* the photoshoot mosaic is followed by the Figital canvas 20px below, like any other image */
+.objet-page .ob-shoot + .ob-figure { margin-top:20px !important; }
+@media(max-width:700px) { .objet-page .ob-shoot + .ob-figure { margin-top:8px !important; } }
 /* the app icon mockup sits under the full-stop statement, on the right half */
 .objet-page .ob-app { width:calc(50% - 10px); margin:100px 0 0 auto; }
 @media(max-width:1100px) { .objet-page .ob-app { margin-top:70px; } }
