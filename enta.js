@@ -6,14 +6,22 @@
     document.documentElement.lang = next;
     document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset[next]);
     document.querySelectorAll('[data-emphasis-ru]').forEach(el => {
-      const phrase = next === 'ru' ? el.dataset.emphasisRu : el.dataset.emphasisEn;
+      // several phrases can be marked at once, separated by "|"
+      const phrases = (next === 'ru' ? el.dataset.emphasisRu : el.dataset.emphasisEn).split('|');
       const value = el.textContent;
-      const start = value.indexOf(phrase);
-      if (start < 0) return;
-      const emphasis = document.createElement('span');
-      emphasis.className = 'case-' + el.dataset.emphasisTone;
-      emphasis.textContent = phrase;
-      el.replaceChildren(document.createTextNode(value.slice(0, start)), emphasis, document.createTextNode(value.slice(start + phrase.length)));
+      const parts = [];
+      let from = 0;
+      phrases.forEach(phrase => {
+        const start = value.indexOf(phrase, from);
+        if (!phrase || start < 0) return;
+        const emphasis = document.createElement('span');
+        emphasis.className = 'case-' + el.dataset.emphasisTone;
+        emphasis.textContent = phrase;
+        parts.push(document.createTextNode(value.slice(from, start)), emphasis);
+        from = start + phrase.length;
+      });
+      if (!parts.length) return;
+      el.replaceChildren(...parts, document.createTextNode(value.slice(from)));
     });
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const value = window.portfolioTranslations?.[el.dataset.i18n]?.[next];

@@ -1,0 +1,125 @@
+/* OBJET draft, rebuilt from the Figma layout: 1200px content on six columns with 20px gutters,
+   100px between blocks inside a section. */
+.objet-page .case-cover { background:#2b0b07; }
+.objet-page .case-cover>img:first-child { object-position:center; }
+.objet-page .objet-identity img { width:180px; height:auto; }
+html[data-theme="dark"] .objet-page .objet-identity img { filter:brightness(0) invert(.92); }
+
+.ob-g6 { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px; align-items:start; }
+.ob-g6 > .s1 { grid-column:span 1; } .ob-g6 > .s2 { grid-column:span 2; } .ob-g6 > .s3 { grid-column:span 3; }
+.ob-g6 > .s4 { grid-column:span 4; } .ob-g6 > .s6 { grid-column:span 6; }
+.objet-page .case-artwork, .objet-page .ob-figure img { display:block; width:100%; height:auto; border-radius:8px; }
+.ob-figure { margin:0; }
+.ob-cap { margin-top:12px; font-size:14px; line-height:1.4; color:var(--muted); }
+.ob-cap--top { margin:0 0 12px; }
+.ob-cap--lg { font-size:20px; }
+.ob-label2 { margin:0 0 12px; font-size:14px; color:var(--muted); }
+/* big statements sit on the right half, like the TANU conclusions */
+.objet-page .ob-big { margin-top:100px; }
+.objet-page .case-heading + .ob-label2 { margin-top:0; }
+.objet-page .ob-big + .ob-shoot, .objet-page .ob-shoot + .ob-figure, .objet-page .ob-comp + .ob-g6,
+.objet-page .ob-moods + .ob-tomato, .objet-page .ob-old + .case-conclusion { margin-top:100px; }
+
+/* task: old logo and old palette one column each, the new logo on the right half */
+.ob-old .ob-newlogo { grid-column:4 / span 3; }
+
+/* competitors: four tiles in a row; concept photo on the left half, statement at its foot */
+.ob-comp { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.ob-comp img { display:block; width:100%; height:auto; border-radius:8px; }
+.ob-split { align-items:end; }
+.ob-split .ob-big--end { grid-column:4 / span 3; width:auto; margin:0; }
+
+/* gallery idea */
+.ob-tomato { display:block; width:100%; height:auto; aspect-ratio:1200/476; object-fit:cover; border-radius:8px; }
+
+/* logo search on the cream band */
+.ob-band { background:var(--cream); padding:100px 0; }
+.ob-logo-search { align-items:start; }
+.ob-ls-left { grid-column:1 / span 2; margin-top:253px; display:grid; gap:20px; }
+.ob-ls-left .ob-label2 { margin:0; }
+.ob-ls-right { grid-column:4 / span 3; display:grid; gap:20px; }
+.ob-ls-right .ob-figure .ob-cap { margin-top:20px; }
+
+/* palette: four squares */
+.ob-pal4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.ob-pal4 img { display:block; width:100%; height:auto; border-radius:8px; }
+
+/* photoshoot */
+.ob-prods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:100px; }
+.ob-shoot { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px; }
+.ob-shoot img { display:block; width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.sh-man { grid-column:1 / span 2; grid-row:1; align-self:end; height:auto !important; }
+.sh-lamp { grid-column:4 / span 3; grid-row:1; }
+.sh-sofa { grid-column:4 / span 3; grid-row:2; }
+.sh-green { grid-column:1 / span 3; grid-row:3 / span 2; }
+.sh-chairs { grid-column:4 / span 3; grid-row:3; height:auto !important; }
+.sh-b1 { grid-column:1 / span 3; grid-row:5; }
+.sh-b2 { grid-column:4 / span 2; grid-row:5; }
+.sh-b3 { grid-column:6 / span 1; grid-row:5; }
+
+/* brand book: cover offset right, construction left, then pairs and a row of three */
+.ob-bb .bb-r { grid-column:3 / span 4; }
+.ob-bb .bb-l { grid-column:1 / span 4; }
+
+/* applications: city-light on four columns, then the trifold steps down: outside on the right,
+   its label at the foot of the left half, inside on the left below */
+.ob-apps { grid-auto-flow:row dense; }
+.ob-apps .ob-city { grid-column:1 / span 4; }
+.ob-apps .ob-tri-out { grid-column:4 / span 3; }
+.ob-tri-label { grid-column:1 / span 3; grid-row:auto; align-self:end; margin:0 0 20px; text-align:right; font-size:20px; color:var(--muted); }
+.ob-apps .ob-tri-in { grid-column:1 / span 3; }
+.objet-page .case-heading p { white-space:pre-line; }
+
+/* final statement spans four columns from the third */
+.objet-page .ob-big--wide { width:calc(66.666% - 7px); }
+
+@media(max-width:1100px) {
+  .objet-page .ob-big, .objet-page .ob-big + .ob-shoot, .objet-page .ob-shoot + .ob-figure, .objet-page .ob-comp + .ob-g6,
+  .objet-page .ob-moods + .ob-tomato, .objet-page .ob-old + .case-conclusion { margin-top:70px; }
+  .ob-ls-left { margin-top:120px; }
+  .ob-prods { gap:20px; }
+}
+@media(max-width:700px) {
+  .ob-g6 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ob-g6 > * { grid-column:span 2 !important; }
+  .ob-old .ob-figure.s1 { grid-column:span 1 !important; }
+  /* the new logo's label goes under its frame, so all three frames sit 8px apart */
+  .ob-newlogo { display:flex; flex-direction:column; }
+  .ob-newlogo .ob-cap--top { order:2; margin:12px 0 0; }
+  .ob-moods > img { grid-column:span 1 !important; }
+  .ob-moods > img:last-child { display:none; }
+  .ob-g6 > .s2.case-artwork, .ob-apps > .s3:not(.ob-tri-in) { grid-column:span 2 !important; }
+  .ob-bb > .s3, .ob-bb > .s2, .ob-apps > .s3 { grid-column:span 2 !important; }
+  .ob-comp, .ob-pal4 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ob-prods { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .ob-band { padding:50px 0; }
+  .ob-ls-left, .ob-ls-right { grid-column:1 / -1 !important; margin:0; gap:8px; }
+  .ob-ls-right { margin-top:8px; }
+  .ob-shoot { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .ob-shoot img { grid-column:auto !important; grid-row:auto !important; height:auto !important; }
+  .sh-lamp, .sh-green, .sh-b1 { grid-column:1 / -1 !important; }
+  .ob-shoot img.sh-b3 { display:none; }
+  .ob-tri-label { text-align:left; margin:16px 0 0; font-size:16px; order:5; }
+  .ob-apps .ob-tri-out { order:6; }
+  .ob-apps .ob-tri-in { order:7; }
+  .ob-split .ob-big--end { grid-column:1 / -1 !important; }
+  .objet-page .ob-big, .objet-page .ob-big + .ob-shoot, .objet-page .ob-shoot + .ob-figure, .objet-page .ob-comp + .ob-g6,
+  .objet-page .ob-moods + .ob-tomato, .objet-page .ob-old + .case-conclusion { margin-top:40px; }
+  .objet-page .ob-big--wide { width:100%; }
+}
+/* the app icon mockup sits under the full-stop statement, on the right half */
+.objet-page .ob-app { width:calc(50% - 10px); margin:100px 0 0 auto; }
+@media(max-width:1100px) { .objet-page .ob-app { margin-top:70px; } }
+@media(max-width:700px) { .objet-page .ob-app { width:100%; margin-top:40px; } }
+/* digital: the landing (764 of 1200) and the launch email (416) side by side, tops aligned */
+.ob-digital { display:flex; gap:20px; align-items:flex-start; }
+.ob-dig-site { width:63.67% !important; }
+.ob-dig-mail { width:34.67% !important; }
+@media(max-width:700px) { .ob-digital { flex-direction:column; gap:8px; } .ob-dig-site, .ob-dig-mail { width:100% !important; } }
+/* hero tags wrap in rows inside a 194px column, as in the Figma component (Logo + Branding share a row) */
+.objet-page .case-tags { flex-direction:row; flex-wrap:wrap; width:194px; gap:10px; }
+@media(max-width:700px) { .objet-page .case-tags { width:auto; gap:8px; } }
+/* the o-mark sits over the cover photo, as in the Figma hero: 108px on a 507px column, centred, a little above the middle */
+.objet-page .case-cover img.ob-cover-mark { position:absolute; left:39.3%; top:40.5%; width:21.3%; height:auto; object-fit:contain; z-index:1; }
+/* section titles break onto two lines like the 476px title boxes in the layout */
+.objet-page .case-heading h2 { max-width:430px; }
